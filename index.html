@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>新闻英语词汇表 · 美式发音互动版 | 大学英语口语学习</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f5fb 0%, #e9eff5 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1a2c3e;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.65);
+            border-radius: 2.5rem;
+            backdrop-filter: blur(0px);
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2);
+            padding: 2rem 2rem 2.5rem 2rem;
+            transition: all 0.2s;
+        }
+
+        /* 头部介绍区 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.8rem;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 1.8rem;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1E3C72, #2A5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+        .hero .sub {
+            font-size: 1.05rem;
+            color: #2c5a7a;
+            background: #eef4ffcc;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+        }
+        .hero p {
+            margin-top: 0.8rem;
+            color: #2c4b6e;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* 词汇网格 */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 1.6rem;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: #ffffff;
+            border-radius: 1.75rem;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0,0,0,0.03);
+            border: 1px solid rgba(148, 184, 218, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 32, 64, 0.15);
+            border-color: #b9d6f0;
+        }
+
+        /* 头部词条区域: 单词 & 喇叭 & 音标&词性 */
+        .word-header {
+            background: #f8fafd;
+            padding: 1rem 1.5rem 0.8rem 1.5rem;
+            border-bottom: 2px solid #eef2f8;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+        .word-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.4rem 0.7rem;
+            flex: 1;
+        }
+        .word {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #0a2942;
+            letter-spacing: -0.2px;
+        }
+        .pronounce {
+            font-family: 'Courier New', 'Lucida Sans Typewriter', monospace;
+            font-size: 0.8rem;
+            background: #e9edf2;
+            color: #2c5a7e;
+            padding: 0.2rem 0.65rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .part-of-speech {
+            background: #d9e6f5;
+            color: #0056a3;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            text-transform: uppercase;
+        }
+        /* 喇叭按钮 */
+        .speaker-btn {
+            background: #eef3fc;
+            border: none;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin-left: 0.5rem;
+            flex-shrink: 0;
+        }
+        .speaker-btn:hover {
+            background: #d9e6fb;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .speaker-btn:active {
+            transform: scale(0.96);
+        }
+        .speaker-icon {
+            font-size: 1.35rem;
+            line-height: 1;
+            color: #1f6392;
+        }
+
+        /* 内容主体 */
+        .card-body {
+            padding: 1.2rem 1.5rem 1.5rem 1.5rem;
+            flex: 1;
+        }
+        .definition {
+            font-size: 1rem;
+            color: #1f4662;
+            margin-bottom: 1rem;
+            line-height: 1.45;
+            font-weight: 500;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.8rem;
+            background: #fefefe;
+        }
+        .example {
+            background: #f1f6fe;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+            font-size: 0.9rem;
+            color: #1f3e54;
+            border-left: 2px solid #69a9e0;
+        }
+        .example-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #3b6e9f;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .example-text {
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .example-text strong {
+            color: #1e6bb8;
+        }
+
+        /* 提示区 */
+        .speech-tip {
+            margin-top: 2rem;
+            background: #e7f0fa;
+            border-radius: 1.5rem;
+            padding: 1rem 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border: 1px solid #caddf0;
+        }
+        .tip-text {
+            font-size: 0.9rem;
+            color: #1e4a76;
+            font-weight: 500;
+        }
+        .tip-text span {
+            background: #ffffffb3;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        .badge {
+            background: #2c5f8a;
+            color: white;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2.2rem;
+            font-size: 0.8rem;
+            color: #5a7b9c;
+            border-top: 1px solid #cddfed;
+            padding-top: 1.6rem;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 1rem;
+            }
+            .container {
+                padding: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .vocab-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .word {
+                font-size: 1.65rem;
+            }
+            .speaker-btn {
+                width: 34px;
+                height: 34px;
+            }
+            .speaker-icon {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* 朗读中动画（可选） */
+        .speaker-btn.playing {
+            background: #cde4fe;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📺 News & Media · 美式发音词汇表</h1>
+        <div class="sub">🎙️ 点击小喇叭 🔊 听标准美式发音 | 大学英语口语专项</div>
+        <p>精选 20 个新闻场景核心词汇，每个词均配备 <strong>美式真人发音 (Web Speech API)</strong>。点击单词旁的喇叭图标即可听到清晰、标准的读音，跟读模仿，轻松掌握地道口语表达。</p>
+    </div>
+
+    <div class="vocab-grid" id="vocabGrid">
+        <!-- 词汇数据会通过js动态渲染，确保所有发音逻辑统一 -->
+    </div>
+
+    <!-- 口语教学小贴士 -->
+    <div class="speech-tip">
+        <div class="tip-text">
+            💡 <span>发音学习建议</span> → 先点击喇叭仔细听，然后模仿跟读。每个单词至少听3遍，再尝试用到口语短句里。<br>
+            课堂活动建议：两人一组，用今天学的新闻词汇描述一则短新闻，互相纠正发音。
+        </div>
+        <div class="badge">🎧 美式发音 · 即点即读</div>
+    </div>
+    <footer>
+        🔊 标准美式英语发音 (Web Speech API) — 适合非英语专业大一学生口语练习 | 词汇包含音标、词性、释义及新闻场景例句。
+    </footer>
+</div>
+
+<script>
+    // ----- 词汇库 (20个新闻主题基础词汇) -----
+    // 每个词包含: 单词, 音标(美式风格), 词性, 释义, 例句, 用于发音的文本(一般就是单词本身或词组原形)
+    // 其中对于词组，发音内容使用完整词组（如"breaking news"）
+    const vocabulary = [
+        { word: "news", pronounce: "/nuːz/", part: "n.", definition: "📰 新闻；消息 (不可数名词)", example: "Did you watch the <strong>news</strong> this morning? There's a big storm coming.", speakText: "news" },
+        { word: "journalist", pronounce: "/ˈdʒɜːrnəlɪst/", part: "n.", definition: "✍️ 记者；新闻工作者", example: "My cousin works as a <strong>journalist</strong> for a local newspaper.", speakText: "journalist" },
+        { word: "breaking news", pronounce: "/ˈbreɪkɪŋ nuːz/", part: "n.", definition: "⚡ 突发新闻 (即时重要消息)", example: "We interrupt this program for <strong>breaking news</strong> from the capital.", speakText: "breaking news" },
+        { word: "headline", pronounce: "/ˈhedlaɪn/", part: "n.", definition: "📌 新闻标题；头条", example: "The <strong>headline</strong> today is about the election results. It really caught my eye.", speakText: "headline" },
+        { word: "reporter", pronounce: "/rɪˈpɔːrtər/", part: "n.", definition: "🎤 记者 (现场报道)", example: "A <strong>reporter</strong> is interviewing witnesses outside the stadium.", speakText: "reporter" },
+        { word: "source", pronounce: "/sɔːrs/", part: "n.", definition: "🔍 信息来源；消息人士", example: "According to a reliable <strong>source</strong>, the company will announce a new product tomorrow.", speakText: "source" },
+        { word: "update", pronounce: "/ˌʌpˈdeɪt/", part: "n. / v.", definition: "🔄 最新进展；更新消息", example: "Stay tuned for live <strong>updates</strong> on the weather situation.", speakText: "update" },
+        { word: "coverage", pronounce: "/ˈkʌvərɪdʒ/", part: "n.", definition: "📡 新闻报道；覆盖范围", example: "There was non-stop media <strong>coverage</strong> of the space launch.", speakText: "coverage" },
+        { word: "anchor", pronounce: "/ˈæŋkər/", part: "n.", definition: "🎙️ 新闻主播", example: "The evening news <strong>anchor</strong> has been with the network for 15 years.", speakText: "anchor" },
+        { word: "live", pronounce: "/laɪv/", part: "adj./adv.", definition: "📺 现场直播的/地", example: "We're going <strong>live</strong> to the press conference in three, two, one...", speakText: "live (as in live broadcast)" },
+        { word: "press", pronounce: "/pres/", part: "n.", definition: "📰 新闻界；报刊；记者们", example: "The <strong>press</strong> are waiting outside for the celebrity's statement.", speakText: "press" },
+        { word: "exclusive", pronounce: "/ɪkˈskluːsɪv/", part: "adj./n.", definition: "✨ 独家新闻；独有的", example: "This magazine has an <strong>exclusive</strong> interview with the famous director.", speakText: "exclusive" },
+        { word: "bulletin", pronounce: "/ˈbʊlətɪn/", part: "n.", definition: "📢 新闻简报；公告", example: "Here's a news <strong>bulletin</strong>: the president will speak at 8 p.m.", speakText: "bulletin" },
+        { word: "fake news", pronounce: "/feɪk nuːz/", part: "n.", definition: "⚠️ 假新闻；不实信息", example: "Be careful about what you share online; a lot of it is <strong>fake news</strong>.", speakText: "fake news" },
+        { word: "reliable", pronounce: "/rɪˈlaɪəbl/", part: "adj.", definition: "✅ 可靠的 (新闻来源/信息)", example: "I always read that newspaper because it's very <strong>reliable</strong>.", speakText: "reliable" },
+        { word: "allegation", pronounce: "/ˌæləˈɡeɪʃn/", part: "n.", definition: "⚖️ 指控；宣称 (未经证实的说法)", example: "The newspaper printed serious <strong>allegations</strong> against the politician.", speakText: "allegation" },
+        { word: "editorial", pronounce: "/ˌedɪˈtɔːriəl/", part: "n./adj.", definition: "📝 社论；编辑的", example: "The <strong>editorial</strong> section often shares the newspaper's opinion on current events.", speakText: "editorial" },
+        { word: "on the record", pronounce: "/ɑːn ðə ˈrekərd/", part: "phrase", definition: "🎙️ 公开声明 / 可被引用的", example: "The senator spoke <strong>on the record</strong> about the new policy.", speakText: "on the record" },
+        { word: "correspondent", pronounce: "/ˌkɔːrəˈspɑːndənt/", part: "n.", definition: "🌍 通讯记者；特派员", example: "Our foreign <strong>correspondent</strong> just filed a report from Tokyo.", speakText: "correspondent" },
+        { word: "scoop", pronounce: "/skuːp/", part: "n.", definition: "🥇 独家新闻 (抢先报道)", example: "The young reporter got a huge <strong>scoop</strong> that made the front page.", speakText: "scoop" }
+    ];
+
+    // 创建 SpeechSynthesis 实例 (使用 Web Speech API 美式发音)
+    // 优先选择 'en-US' 语音
+    let speechSynth = window.speechSynthesis;
+    let voiceForEnglish = null;
+
+    // 加载可用语音后选取美式英语语音
+    function loadVoicesAndSet() {
+        return new Promise((resolve) => {
+            if (!speechSynth) {
+                console.warn("浏览器不支持语音合成");
+                resolve(null);
+                return;
+            }
+            const voices = speechSynth.getVoices();
+            if (voices.length > 0) {
+                // 优先选择 'Google US English' 或任何包含 'en-US' 且标志为 American 的语音
+                let selected = voices.find(voice => voice.lang === 'en-US' && (voice.name.includes('Google') || voice.name.includes('Samantha') || voice.name.includes('Alex')));
+                if (!selected) selected = voices.find(voice => voice.lang === 'en-US');
+                if (!selected && voices.length) selected = voices.find(voice => voice.lang.startsWith('en'));
+                voiceForEnglish = selected || null;
+                resolve(voiceForEnglish);
+            } else {
+                // 语音列表异步加载，监听事件
+                speechSynth.onvoiceschanged = () => {
+                    const updatedVoices = speechSynth.getVoices();
+                    let selected = updatedVoices.find(voice => voice.lang === 'en-US' && (voice.name.includes('Google') || voice.name.includes('Samantha') || voice.name.includes('Alex')));
+                    if (!selected) selected = updatedVoices.find(voice => voice.lang === 'en-US');
+                    if (!selected && updatedVoices.length) selected = updatedVoices.find(voice => voice.lang.startsWith('en'));
+                    voiceForEnglish = selected || null;
+                    resolve(voiceForEnglish);
+                };
+                setTimeout(() => resolve(null), 300);
+            }
+        });
+    }
+
+    // 发音函数: 播放指定文本，美式口音
+    function speakWord(text) {
+        if (!speechSynth) {
+            alert("您的浏览器不支持语音朗读功能，请升级或更换浏览器。");
+            return;
+        }
+        // 避免快速连续点击导致重叠或卡顿，取消当前任何正在进行的发言
+        speechSynth.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;      // 标准语速稍慢，适合模仿
+        utterance.pitch = 1.0;
+        utterance.volume = 1;
+
+        if (voiceForEnglish) {
+            utterance.voice = voiceForEnglish;
+        } else {
+            // 尝试再次动态获取最新语音
+            const voices = speechSynth.getVoices();
+            const usVoice = voices.find(v => v.lang === 'en-US');
+            if (usVoice) utterance.voice = usVoice;
+        }
+
+        speechSynth.speak(utterance);
+    }
+
+    // 添加动态卡片渲染 + 绑定按钮事件
+    function renderCards() {
+        const grid = document.getElementById('vocabGrid');
+        if (!grid) return;
+
+        // 清空grid
+        grid.innerHTML = '';
+        vocabulary.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            // 头部区域: 左侧单词信息+右侧喇叭
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'word-header';
+
+            const wordInfoDiv = document.createElement('div');
+            wordInfoDiv.className = 'word-info';
+            wordInfoDiv.innerHTML = `
+                <span class="word">${escapeHtml(item.word)}</span>
+                <span class="pronounce">${escapeHtml(item.pronounce)}</span>
+                <span class="part-of-speech">${escapeHtml(item.part)}</span>
+            `;
+
+            const speakerBtn = document.createElement('button');
+            speakerBtn.className = 'speaker-btn';
+            speakerBtn.setAttribute('aria-label', `朗读单词 ${item.word}`);
+            speakerBtn.innerHTML = '<span class="speaker-icon">🔊</span>';
+            // 绑定发音事件: 根据 speakText 字段朗读 (保证词组发音正确)
+            const speakContent = item.speakText || item.word;
+            speakerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // 添加微小动画反馈
+                speakerBtn.classList.add('playing');
+                speakWord(speakContent);
+                setTimeout(() => {
+                    speakerBtn.classList.remove('playing');
+                }, 300);
+            });
+
+            headerDiv.appendChild(wordInfoDiv);
+            headerDiv.appendChild(speakerBtn);
+
+            // 卡片主体: 定义 + 例句
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'card-body';
+            bodyDiv.innerHTML = `
+                <div class="definition">${escapeHtml(item.definition)}</div>
+                <div class="example">
+                    <div class="example-label">💬 口语例句：</div>
+                    <div class="example-text">${item.example}</div>
+                </div>
+            `;
+
+            card.appendChild(headerDiv);
+            card.appendChild(bodyDiv);
+            grid.appendChild(card);
+        });
+    }
+
+    // 简单的防XSS，但内容大多是安全的，保留例句中的<strong>
+    function escapeHtml(str) {
+        if (!str) return '';
+        // 但因为例句中我们允许<strong>标签，所以定义和释义不用保留html标签，需要转义
+        // 而定义和单词，part中无标签，稳妥转义
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // 由于例句可能包含 <strong> 标签，单独处理innerHtml保留，但不影响其他字段注入
+    // 为了让动态渲染时例句里的<strong>正常生效，我们在设置innerHTML时对其他字段做转义，然后例句内容使用原始字符串（但已经经过可信内容）
+    // 更新渲染函数使得例句能保留html标签，而definition中无标签已转义。
+    function renderCardsAdvanced() {
+        const grid = document.getElementById('vocabGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        vocabulary.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'word-header';
+            const wordInfoDiv = document.createElement('div');
+            wordInfoDiv.className = 'word-info';
+            // 转义单词/音标/词性，以免XSS
+            const safeWord = escapeHtml(item.word);
+            const safePron = escapeHtml(item.pronounce);
+            const safePos = escapeHtml(item.part);
+            wordInfoDiv.innerHTML = `
+                <span class="word">${safeWord}</span>
+                <span class="pronounce">${safePron}</span>
+                <span class="part-of-speech">${safePos}</span>
+            `;
+
+            const speakerBtn = document.createElement('button');
+            speakerBtn.className = 'speaker-btn';
+            speakerBtn.innerHTML = '<span class="speaker-icon">🔊</span>';
+            const speakContent = item.speakText || item.word;
+            speakerBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                speakerBtn.classList.add('playing');
+                speakWord(speakContent);
+                setTimeout(() => speakerBtn.classList.remove('playing'), 280);
+            });
+
+            headerDiv.appendChild(wordInfoDiv);
+            headerDiv.appendChild(speakerBtn);
+
+            const bodyDiv = document.createElement('div');
+            bodyDiv.className = 'card-body';
+            const safeDefinition = escapeHtml(item.definition);
+            // 例句保留原始html (因为相信内容且可高亮关键词)
+            const exampleHtml = item.example;
+            bodyDiv.innerHTML = `
+                <div class="definition">${safeDefinition}</div>
+                <div class="example">
+                    <div class="example-label">💬 口语例句：</div>
+                    <div class="example-text">${exampleHtml}</div>
+                </div>
+            `;
+            card.appendChild(headerDiv);
+            card.appendChild(bodyDiv);
+            grid.appendChild(card);
+        });
+    }
+
+    // 初始化语音并渲染界面
+    let initFinished = false;
+    function init() {
+        loadVoicesAndSet().then(() => {
+            if (!initFinished) {
+                renderCardsAdvanced();
+                initFinished = true;
+            }
+        }).catch(() => {
+            renderCardsAdvanced();
+            initFinished = true;
+        });
+        // 兜底：若1秒后语音仍未加载完全，也保证界面渲染
+        setTimeout(() => {
+            if (!initFinished) {
+                renderCardsAdvanced();
+                initFinished = true;
+            }
+        }, 800);
+    }
+
+    init();
+</script>
+</body>
+</html>
